@@ -1,0 +1,3249 @@
+<?xml version='1.0' encoding='utf-8'?>
+<roblox version="4">
+  <Item class="Folder">
+    <Properties>
+      <string name="Name">BLOX ARENA - Import Package</string>
+    </Properties>
+    <Item class="Folder">
+    <Properties>
+      <string name="Name">ReplicatedStorage</string>
+    </Properties>
+    <Item class="ModuleScript">
+    <Properties>
+      <string name="Name">BloxArenaConfig</string>
+      <ProtectedString name="Source">
+-- BLOX ARENA central configuration. Edit values here; server code remains authoritative.
+local Config = {}
+
+Config.DataStoreNames = {
+    PlayerData = "BloxArena_PlayerData_v1",
+    Receipts = "BloxArena_Receipts_v1",
+    Bans = "BloxArena_Bans_v1",
+    Codes = "BloxArena_Codes_v1",
+    Leaderboards = "BloxArena_Leaderboards_v1",
+}
+Config.AuthorizedAdmins = { [10006467723] = "OWNER", [11128592190] = "DESIGNER" }
+Config.RoleTags = { ninjais_4444 = "OWNER", VitheshRamYT = "DESIGNER" }
+Config.Assets = { Sky = "4607457995", ButtonClick = "876939830" }
+Config.Currency = { StartingCoins = 0, StartingKeys = 0, MatchWinCoins = 20 }
+Config.FOV = { Min = 60, Max = 120, Default = 70 }
+Config.WeaponUnlockKeys = 50
+Config.DailyRewards = {5,5,5,5,5,5,10}
+Config.AimAssist = { Starter = 0.08, Standard = 0.12, Premium = 0.18, Admin = 0.25 }
+
+Config.Weapons = {
+    ["Assault Rifle"] = {Body=21, Head=36, Free=true, Ammo=30, Reserve=120, FireRate=0.10},
+    ["Tactical Carbine"] = {Body=23, Head=40, Ammo=24, Reserve=120, FireRate=0.12},
+    ["Burst Rifle"] = {Body=18, Head=31, Pellets=3, Free=true, Ammo=27, Reserve=108, FireRate=0.22},
+    ["Heavy AR"] = {Body=34, Head=60, Ammo=25, Reserve=100, FireRate=0.16},
+    ["Rapid SMG"] = {Body=16, Head=26, Ammo=35, Reserve=140, FireRate=0.065},
+    ["Vector SMG"] = {Body=18, Head=30, Ammo=30, Reserve=150, FireRate=0.055},
+    ["Pump Shotgun"] = {Body=14, Head=22, Pellets=8, Ammo=8, Reserve=48, FireRate=0.8},
+    ["Auto Shotgun"] = {Body=12, Head=18, Pellets=6, Ammo=10, Reserve=60, FireRate=0.35},
+    ["Bolt Sniper"] = {Body=95, Head=150, Ammo=5, Reserve=30, FireRate=1.2, Sniper=true},
+    ["Semi-Auto Marksman"] = {Body=48, Head=85, Ammo=10, Reserve=60, FireRate=0.4},
+    ["Tactical Pistol"] = {Body=21, Head=36, Ammo=15, Reserve=90, FireRate=0.18},
+    ["Heavy Revolver"] = {Body=55, Head=98, Ammo=6, Reserve=36, FireRate=0.55},
+    ["Plasma Blaster"] = {Body=30, Head=52, Ammo=20, Reserve=100, FireRate=0.2},
+    ["Railgun"] = {Body=110, Head=180, Ammo=3, Reserve=18, FireRate=1.5},
+}
+Config.AdminGuns = {
+    ["Admin Minigun"] = {GamePassId=2104216683, Body=65, Head=120, InfiniteAmmo=true, FireRate=0.045},
+    ["Admin Golden Deagle"] = {GamePassId=2105878644, Body=250, Head=500},
+    ["Admin Hyper-Laser"] = {GamePassId=2105536669, Body=150, Head=300},
+    ["Admin Omega Rocket Launcher"] = {GamePassId=2104150679, Direct=999, Splash=500},
+}
+Config.CoinBundles = {
+    [3740113374] = {Name="Starter Pack Of Coins", Price=29, Coins=100},
+    [3740111500] = {Name="A Little Coins", Price=99, Coins=400},
+    [3740111770] = {Name="A Pile Of Coins", Price=249, Coins=1100},
+    [3740112069] = {Name="A Box Of Coins", Price=499, Coins=2400},
+    [3740112391] = {Name="A Bunch Of Coins", Price=999, Coins=5200},
+    [3740113068] = {Name="A Huge Box Of Coins", Price=2499, Coins=14000},
+}
+Config.Ranks = {
+    {Name="Bronze", MinElo=0}, {Name="Silver", MinElo=500},
+    {Name="Gold", MinElo=1000}, {Name="Platinum", MinElo=1500},
+    {Name="Diamond", MinElo=2000}, {Name="Cyber Champion", MinElo=2500},
+}
+Config.Elo = {WinMin=70, WinMax=80, LossMin=30, LossMax=40}
+Config.Events = {DoubleCoins=false, DoubleXP=false}
+Config.LoadingTips = {"Aim for the head!", "Earn Keys from Daily Rewards.", "Win matches to earn 20 Coins.", "Equip two weapons in the Armory."}
+return Config
+</ProtectedString>
+    </Properties>
+  </Item>
+  <Item class="Folder">
+    <Properties>
+      <string name="Name">BloxArenaRemotes</string>
+    </Properties>
+    <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">PromptAdminPass</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">PromptBundlePurchase</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">PurchaseWeaponWithKeys</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">ClaimDailyReward</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">EquipWeapon</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">FireWeapon</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">SyncPlayerData</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">DamagePopup</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">EliminationFeed</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">ScoreUpdate</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">MatchStateUpdate</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">SelectGameMode</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">ServerListAction</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">SyncLeaderboard</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">AdminAction</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">AdminSync</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">AnnouncementEvent</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">VotingEvent</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">EventTimerEvent</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">RedeemCode</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">CodeManagement</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">CoinTransaction</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">PlayerManagement</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteFunction">
+    <Properties>
+      <string name="Name">GetPlayerData</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteFunction">
+    <Properties>
+      <string name="Name">GetLeaderboard</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteFunction">
+    <Properties>
+      <string name="Name">GetAdminSnapshot</string>
+    </Properties>
+  </Item>
+  </Item>
+  </Item>
+  <Item class="Folder">
+    <Properties>
+      <string name="Name">ServerScriptService</string>
+    </Properties>
+    <Item class="Folder">
+    <Properties>
+      <string name="Name">BloxArenaServices</string>
+    </Properties>
+    <Item class="ModuleScript">
+    <Properties>
+      <string name="Name">DataService</string>
+      <ProtectedString name="Source">
+local DataService = {}
+local Players = game:GetService("Players")
+local DataStoreService = game:GetService("DataStoreService")
+local Config = require(game:GetService("ReplicatedStorage"):WaitForChild("BloxArenaConfig"))
+local Store = DataStoreService:GetDataStore(Config.DataStoreNames.PlayerData)
+local Cache = {}
+local DEFAULT = {Coins=0, Keys=0, Elo=0, Points=0, Kills=0, Deaths=0, UnlockedWeapons={["Assault Rifle"]=true,["Burst Rifle"]=true}, Equipped={"Assault Rifle","Burst Rifle"}, FOV=70, Graphics="LOW"}
+
+function DataService.Get(player)
+    return Cache[player.UserId] or table.clone(DEFAULT)
+end
+function DataService.Load(player)
+    local key = "u_"..player.UserId
+    local ok, value = pcall(function() return Store:GetAsync(key) end)
+    if not ok then warn("[BloxArena] Data load failed:", player.UserId, value) end
+    if type(value) ~= "table" then value = table.clone(DEFAULT) end
+    value.UnlockedWeapons = value.UnlockedWeapons or table.clone(DEFAULT.UnlockedWeapons)
+    value.Equipped = value.Equipped or table.clone(DEFAULT.Equipped)
+    Cache[player.UserId] = value
+    return value
+end
+function DataService.Save(player)
+    local value = Cache[player.UserId]
+    if not value then return false end
+    local ok, err = pcall(function()
+        Store:UpdateAsync("u_"..player.UserId, function() return value end)
+    end)
+    if not ok then warn("[BloxArena] Data save failed:", player.UserId, err) end
+    return ok
+end
+function DataService.Remove(player)
+    DataService.Save(player)
+    Cache[player.UserId] = nil
+end
+function DataService.Set(player, key, value)
+    local data = DataService.Get(player)
+    data[key] = value
+    Cache[player.UserId] = data
+end
+Players.PlayerAdded:Connect(DataService.Load)
+Players.PlayerRemoving:Connect(DataService.Remove)
+game:BindToClose(function()
+    for _, player in ipairs(Players:GetPlayers()) do DataService.Save(player) end
+end)
+return DataService
+</ProtectedString>
+    </Properties>
+  </Item>
+  <Item class="ModuleScript">
+    <Properties>
+      <string name="Name">EconomyService</string>
+      <ProtectedString name="Source">
+local Economy = {}
+local Config = require(game:GetService("ReplicatedStorage"):WaitForChild("BloxArenaConfig"))
+local Data = require(script.Parent:WaitForChild("DataService"))
+local function integer(n) return type(n)=="number" and n==math.floor(n) and n&gt;=0 and n&lt;=1000000000 end
+function Economy.Add(player, currency, amount, reason)
+    if currency~="Coins" and currency~="Keys" then return false end
+    if not integer(amount) then return false end
+    local d=Data.Get(player); d[currency]=(d[currency] or 0)+amount
+    Data.Set(player,currency,d[currency])
+    return true
+end
+function Economy.Remove(player,currency,amount)
+    if (currency~="Coins" and currency~="Keys") or not integer(amount) then return false end
+    local d=Data.Get(player)
+    if (d[currency] or 0)&lt;amount then return false end
+    Data.Set(player,currency,d[currency]-amount)
+    return true
+end
+function Economy.MatchWin(player)
+    local multiplier = Config.Events.DoubleCoins and 2 or 1
+    return Economy.Add(player,"Coins",Config.Currency.MatchWinCoins*multiplier,"MatchWin")
+end
+return Economy
+</ProtectedString>
+    </Properties>
+  </Item>
+  <Item class="ModuleScript">
+    <Properties>
+      <string name="Name">WeaponService</string>
+      <ProtectedString name="Source">
+local WeaponService = {}
+local Config = require(game:GetService("ReplicatedStorage"):WaitForChild("BloxArenaConfig"))
+local Data = require(script.Parent:WaitForChild("DataService"))
+function WeaponService.Purchase(player,name)
+    local spec=Config.Weapons[name]
+    if not spec or spec.Free then return false,"Invalid weapon" end
+    local d=Data.Get(player)
+    if d.UnlockedWeapons[name] then return false,"Already owned" end
+    if (d.Keys or 0)&lt;Config.WeaponUnlockKeys then return false,"Not enough Keys" end
+    d.Keys-=Config.WeaponUnlockKeys
+    d.UnlockedWeapons[name]=true
+    Data.Set(player,"Keys",d.Keys); Data.Set(player,"UnlockedWeapons",d.UnlockedWeapons)
+    return true
+end
+function WeaponService.Equip(player,name,slot)
+    local d=Data.Get(player)
+    if not Config.Weapons[name] or not d.UnlockedWeapons[name] then return false end
+    if slot~=1 and slot~=2 then return false end
+    d.Equipped[slot]=name
+    Data.Set(player,"Equipped",d.Equipped)
+    return true
+end
+return WeaponService
+</ProtectedString>
+    </Properties>
+  </Item>
+  <Item class="ModuleScript">
+    <Properties>
+      <string name="Name">SecurityService</string>
+      <ProtectedString name="Source">
+local Security = {}
+local Config=require(game:GetService("ReplicatedStorage"):WaitForChild("BloxArenaConfig"))
+local last={}
+function Security.IsAdmin(player) return Config.AuthorizedAdmins[player.UserId]~=nil end
+function Security.Allow(player,key,interval)
+    local now=os.clock(); last[player.UserId]=last[player.UserId] or {}
+    local prev=last[player.UserId][key] or 0
+    if now-prev&lt;(interval or 0.15) then return false end
+    last[player.UserId][key]=now
+    return true
+end
+game:GetService("Players").PlayerRemoving:Connect(function(p) last[p.UserId]=nil end)
+return Security
+</ProtectedString>
+    </Properties>
+  </Item>
+  <Item class="ModuleScript">
+    <Properties>
+      <string name="Name">AdminService</string>
+      <ProtectedString name="Source">
+local Admin = {}
+local Config=require(game:GetService("ReplicatedStorage"):WaitForChild("BloxArenaConfig"))
+local Security=require(script.Parent:WaitForChild("SecurityService"))
+function Admin.IsAuthorized(player) return Security.IsAdmin(player) end
+function Admin.Handle(actor, action, target, args)
+    if not Security.IsAdmin(actor) then return false,"Unauthorized" end
+    if type(action)~="string" or #action&gt;40 or type(args)~="table" then return false,"Invalid arguments" end
+    local Players=game:GetService("Players")
+    if action=="Kick" then
+        if not target or not target:IsA("Player") then return false,"Invalid target" end
+        local reason=tostring(args.Reason or "Rule violation"):sub(1,180)
+        target:Kick("YOU HAVE BEEN KICKED. Reason: "..reason..". Please follow the game rules.")
+        return true
+    end
+    return false,"Action not implemented in this package build"
+end
+return Admin
+</ProtectedString>
+    </Properties>
+  </Item>
+  <Item class="ModuleScript">
+    <Properties>
+      <string name="Name">CombatService</string>
+      <ProtectedString name="Source">
+local Combat = {}
+local Players=game:GetService("Players")
+local Rep=game:GetService("ReplicatedStorage")
+local Config=require(Rep:WaitForChild("BloxArenaConfig"))
+local Remotes=Rep:WaitForChild("BloxArenaRemotes")
+local lastShot={}
+local function validVector(v) return typeof(v)=="Vector3" and v.Magnitude&lt;100000 end
+function Combat.Start()
+    Remotes.FireWeapon.OnServerEvent:Connect(function(player, weaponName, origin, direction)
+        local now=os.clock()
+        if now-(lastShot[player] or 0)&lt;0.04 then return end
+        lastShot[player]=now
+        local spec=Config.Weapons[weaponName]
+        if not spec or not validVector(origin) or not validVector(direction) or direction.Magnitude&lt;0.9 then return end
+        local char=player.Character
+        local root=char and char:FindFirstChild("HumanoidRootPart")
+        local humanoid=char and char:FindFirstChildOfClass("Humanoid")
+        if not root or not humanoid or humanoid.Health&lt;=0 or (origin-root.Position).Magnitude&gt;12 then return end
+        -- Server raycast determines the hit; clients never submit damage or target positions.
+        local params=RaycastParams.new()
+        params.FilterType=Enum.RaycastFilterType.Exclude
+        params.FilterDescendantsInstances={char}
+        local result=workspace:Raycast(origin,direction.Unit*1000,params)
+        if not result then return end
+        local model=result.Instance:FindFirstAncestorOfClass("Model")
+        local target=model and Players:GetPlayerFromCharacter(model)
+        local targetHum=model and model:FindFirstChildOfClass("Humanoid")
+        if target and target~=player and targetHum and targetHum.Health&gt;0 then
+            local head=result.Instance.Name=="Head"
+            local damage=head and spec.Head or spec.Body
+            targetHum:TakeDamage(math.clamp(damage,0,200))
+        end
+    end)
+end
+return Combat
+</ProtectedString>
+    </Properties>
+  </Item>
+  <Item class="ModuleScript">
+    <Properties>
+      <string name="Name">LeaderboardService</string>
+      <ProtectedString name="Source">
+local Leaderboard={}
+local DSS=game:GetService("DataStoreService")
+local Ordered=DSS:GetOrderedDataStore("BloxArena_Elo_v1")
+function Leaderboard.Update(userId,elo)
+    if type(userId)~="number" or type(elo)~="number" then return false end
+    local ok,err=pcall(function() Ordered:SetAsync(tostring(userId),math.floor(elo)) end)
+    if not ok then warn("[BloxArena] leaderboard update failed",err) end
+    return ok
+end
+return Leaderboard
+</ProtectedString>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="Script">
+    <Properties>
+      <string name="Name">BloxArenaServer</string>
+      <ProtectedString name="Source">
+local Rep=game:GetService("ReplicatedStorage")
+local Players=game:GetService("Players")
+local Services=script.Parent:WaitForChild("BloxArenaServices")
+local Config=require(Rep:WaitForChild("BloxArenaConfig"))
+local Data=require(Services:WaitForChild("DataService"))
+local Economy=require(Services:WaitForChild("EconomyService"))
+local Weapons=require(Services:WaitForChild("WeaponService"))
+local Security=require(Services:WaitForChild("SecurityService"))
+local Admin=require(Services:WaitForChild("AdminService"))
+local Combat=require(Services:WaitForChild("CombatService"))
+local Remotes=Rep:WaitForChild("BloxArenaRemotes")
+
+Combat.Start()
+local function sync(player)
+    local d=Data.Get(player)
+    Remotes.SyncPlayerData:FireClient(player,{
+        Coins=d.Coins, Keys=d.Keys, Elo=d.Elo, Points=d.Points,
+        Kills=d.Kills, Deaths=d.Deaths, Equipped=d.Equipped,
+        FOV=d.FOV, Graphics=d.Graphics,
+    })
+end
+Players.PlayerAdded:Connect(function(player)
+    task.defer(function()
+        local deadline=os.clock()+12
+        while not Data.Get(player) and os.clock()&lt;deadline do task.wait(0.1) end
+        sync(player)
+    end)
+end)
+Remotes.PurchaseWeaponWithKeys.OnServerEvent:Connect(function(player,name)
+    if not Security.Allow(player,"weapon",0.5) then return end
+    local ok=Weapons.Purchase(player,name)
+    if ok then sync(player) end
+end)
+Remotes.EquipWeapon.OnServerEvent:Connect(function(player,name,slot)
+    if not Security.Allow(player,"equip",0.25) then return end
+    if Weapons.Equip(player,name,slot) then sync(player) end
+end)
+Remotes.AdminAction.OnServerEvent:Connect(function(actor,action,targetUserId,args)
+    if not Security.IsAdmin(actor) or not Security.Allow(actor,"admin",0.25) then return end
+    local target=type(targetUserId)=="number" and Players:GetPlayerByUserId(targetUserId) or nil
+    local ok,msg=Admin.Handle(actor,action,target,args or {})
+    Remotes.AdminSync:FireClient(actor,{Success=ok,Message=msg or "Complete"})
+end)
+Remotes.GetPlayerData.OnServerInvoke=function(player)
+    local d=Data.Get(player)
+    return {Coins=d.Coins,Keys=d.Keys,Elo=d.Elo,Points=d.Points,Equipped=d.Equipped}
+end
+Players.PlayerRemoving:Connect(function(player) Data.Save(player) end)
+</ProtectedString>
+    </Properties>
+  </Item>
+  <Item class="Script">
+    <Properties>
+      <string name="Name">ReceiptProcessor</string>
+      <ProtectedString name="Source">
+local MarketplaceService=game:GetService("MarketplaceService")
+local DataStoreService=game:GetService("DataStoreService")
+local Rep=game:GetService("ReplicatedStorage")
+local Config=require(Rep:WaitForChild("BloxArenaConfig"))
+local Players=game:GetService("Players")
+local PlayerStore=DataStoreService:GetDataStore(Config.DataStoreNames.PlayerData)
+local Data=require(game:GetService("ServerScriptService"):WaitForChild("BloxArenaServices"):WaitForChild("DataService"))
+
+-- Receipt ID and currency balance are committed atomically in the SAME player-data key.
+-- This makes retries idempotent and avoids the separate-ledger crash window.
+MarketplaceService.ProcessReceipt=function(receipt)
+    local player=Players:GetPlayerByUserId(receipt.PlayerId)
+    if not player then return Enum.ProductPurchaseDecision.NotProcessedYet end
+    local bundle=Config.CoinBundles[receipt.ProductId]
+    if not bundle then
+        warn("[BloxArena] Unknown Developer Product:",receipt.ProductId)
+        return Enum.ProductPurchaseDecision.NotProcessedYet
+    end
+    local key="u_"..tostring(receipt.PlayerId)
+    local success,updated=pcall(function()
+        return PlayerStore:UpdateAsync(key,function(old)
+            old=type(old)=="table" and old or {
+                Coins=0,Keys=0,Elo=0,Points=0,Kills=0,Deaths=0,
+                UnlockedWeapons={["Assault Rifle"]=true,["Burst Rifle"]=true},
+                Equipped={"Assault Rifle","Burst Rifle"},FOV=70,Graphics="LOW"
+            }
+            old.ProcessedReceipts=old.ProcessedReceipts or {}
+            if old.ProcessedReceipts[receipt.PurchaseId] then return old end
+            old.Coins=(tonumber(old.Coins) or 0)+bundle.Coins
+            old.ProcessedReceipts[receipt.PurchaseId]=true
+            return old
+        end)
+    end)
+    if not success or type(updated)~="table" then
+        warn("[BloxArena] Receipt persistence failed; Roblox will retry.",receipt.PurchaseId)
+        return Enum.ProductPurchaseDecision.NotProcessedYet
+    end
+    Data.Set(player,"Coins",updated.Coins or 0)
+    return Enum.ProductPurchaseDecision.PurchaseGranted
+end
+</ProtectedString>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="Folder">
+    <Properties>
+      <string name="Name">ServerStorage</string>
+    </Properties>
+    <Item class="Folder">
+    <Properties>
+      <string name="Name">Weapons</string>
+    </Properties>
+    <Item class="Tool">
+    <Properties>
+      <string name="Name">Assault Rifle</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="Tool">
+    <Properties>
+      <string name="Name">Tactical Carbine</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="Tool">
+    <Properties>
+      <string name="Name">Burst Rifle</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="Tool">
+    <Properties>
+      <string name="Name">Heavy AR</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="Tool">
+    <Properties>
+      <string name="Name">Rapid SMG</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="Tool">
+    <Properties>
+      <string name="Name">Vector SMG</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="Tool">
+    <Properties>
+      <string name="Name">Pump Shotgun</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="Tool">
+    <Properties>
+      <string name="Name">Auto Shotgun</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="Tool">
+    <Properties>
+      <string name="Name">Bolt Sniper</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="Tool">
+    <Properties>
+      <string name="Name">Semi-Auto Marksman</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="Tool">
+    <Properties>
+      <string name="Name">Tactical Pistol</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="Tool">
+    <Properties>
+      <string name="Name">Heavy Revolver</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="Tool">
+    <Properties>
+      <string name="Name">Plasma Blaster</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="Tool">
+    <Properties>
+      <string name="Name">Railgun</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="Tool">
+    <Properties>
+      <string name="Name">Admin Minigun</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="Tool">
+    <Properties>
+      <string name="Name">Admin Golden Deagle</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="Tool">
+    <Properties>
+      <string name="Name">Admin Hyper-Laser</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="Tool">
+    <Properties>
+      <string name="Name">Admin Omega Rocket Launcher</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  </Item>
+  </Item>
+  <Item class="Folder">
+    <Properties>
+      <string name="Name">StarterPlayer</string>
+    </Properties>
+    <Item class="Folder">
+    <Properties>
+      <string name="Name">StarterPlayerScripts</string>
+    </Properties>
+    <Item class="LocalScript">
+    <Properties>
+      <string name="Name">BloxArenaClient</string>
+      <ProtectedString name="Source">
+-- Minimal responsive client bootstrap. Gameplay authority remains on the server.
+local Players=game:GetService("Players")
+local Rep=game:GetService("ReplicatedStorage")
+local TweenService=game:GetService("TweenService")
+local UserInputService=game:GetService("UserInputService")
+local player=Players.LocalPlayer
+local Remotes=Rep:WaitForChild("BloxArenaRemotes")
+local data={Coins=0,Keys=0,Elo=0,Points=0}
+local gui=Instance.new("ScreenGui")
+gui.Name="BloxArenaUI"; gui.ResetOnSpawn=false; gui.Parent=player:WaitForChild("PlayerGui")
+local panel=Instance.new("Frame"); panel.Name="Home"; panel.Size=UDim2.fromScale(0.42,0.5)
+panel.Position=UDim2.fromScale(0.29,0.25); panel.BackgroundColor3=Color3.fromRGB(12,17,28)
+panel.Parent=gui
+local corner=Instance.new("UICorner"); corner.CornerRadius=UDim.new(0,16); corner.Parent=panel
+local title=Instance.new("TextLabel"); title.Size=UDim2.fromScale(1,0.2); title.BackgroundTransparency=1
+title.Text="BLOX ARENA"; title.TextColor3=Color3.fromRGB(255,170,45); title.Font=Enum.Font.GothamBlack
+title.TextScaled=true; title.Parent=panel
+local balance=Instance.new("TextLabel"); balance.Position=UDim2.fromScale(0,0.2); balance.Size=UDim2.fromScale(1,0.12)
+balance.BackgroundTransparency=1; balance.TextColor3=Color3.new(1,1,1); balance.Font=Enum.Font.GothamBold
+balance.TextScaled=true; balance.Parent=panel
+local function refresh()
+    balance.Text=("COINS  %d     KEYS  %d"):format(data.Coins or 0,data.Keys or 0)
+end
+local function makeButton(label,y,callback)
+    local b=Instance.new("TextButton"); b.Size=UDim2.fromScale(0.78,0.13); b.Position=UDim2.fromScale(0.11,y)
+    b.Text=label; b.TextScaled=true; b.Font=Enum.Font.GothamBold; b.TextColor3=Color3.new(1,1,1)
+    b.BackgroundColor3=Color3.fromRGB(22,92,125); b.Parent=panel
+    local c=Instance.new("UICorner"); c.CornerRadius=UDim.new(0,10); c.Parent=b
+    b.Activated:Connect(function()
+        local old=b.Size
+        TweenService:Create(b,TweenInfo.new(0.07),{Size=UDim2.new(old.X.Scale*0.97,0,old.Y.Scale*0.94,0)}):Play()
+        task.delay(0.08,function() if b.Parent then TweenService:Create(b,TweenInfo.new(0.1),{Size=old}):Play() end end)
+        callback()
+    end)
+end
+makeButton("PLAY",0.36,function() panel.Visible=false end)
+makeButton("WEAPONS",0.51,function() end)
+makeButton("SHOP",0.66,function() end)
+makeButton("DAILY REWARDS",0.81,function() Remotes.ClaimDailyReward:FireServer() end)
+Remotes.SyncPlayerData.OnClientEvent:Connect(function(payload)
+    if type(payload)=="table" then for k,v in pairs(payload) do data[k]=v end; refresh() end
+end)
+local function setThirdPerson()
+    player.CameraMode=Enum.CameraMode.Classic
+end
+setThirdPerson()
+player.CharacterAdded:Connect(setThirdPerson)
+</ProtectedString>
+    </Properties>
+  </Item>
+  </Item>
+  </Item>
+  <Item class="StringValue">
+    <Properties>
+      <string name="Name">READ ME - Setup and Limitations</string>
+      <string name="Value">BLOX ARENA IMPORT PACKAGE
+========================
+Import this .rbxmx file into Roblox Studio using Asset Manager &gt; Bulk Import or right-click Workspace and Insert From File.
+
+IMPORTANT LIMITATION
+This package is a starter architecture, not a completed production game. It includes configuration, remote creation, persistent player data, basic server-authoritative economy/weapon unlock flow, a server raycast combat foundation, an admin authorization gate, receipt handling foundation, weapon Tool containers, and a basic client UI. The full requested feature set (complete GUI pages, all admin powers, secure transactional code redemption, global voting/events, matchmaking, ranked match orchestration, polished weapon assets/animations, sniper scope, aim assist, and cross-server dashboards) is not implemented here and must not be represented as finished.
+
+SETUP
+1. Import the model. Move each top-level service/folder to the matching Roblox service:
+   - ReplicatedStorage -&gt; ReplicatedStorage
+   - ServerScriptService -&gt; ServerScriptService
+   - ServerStorage -&gt; ServerStorage
+   - StarterPlayer -&gt; StarterPlayer
+2. Enable Game Settings &gt; Security &gt; Enable Studio Access to API Services for Studio testing.
+3. Publish the experience before testing DataStores and Marketplace purchases.
+4. Configure each Developer Product and GamePass in Creator Dashboard. The supplied IDs are preserved in BloxArenaConfig.
+5. Replace configurable bundle Coin quantities with your chosen economy values.
+6. Add server-side receipt ledger/outbox recovery before public release. The included receipt script is a foundation and has a crash-window limitation.
+7. Create actual weapon models, muzzle attachments, animations, sounds, reload logic, and validated fire input before enabling combat publicly.
+8. Test with multiple clients and separate published test servers. Do not use live production data while testing.
+
+SECURITY NOTES
+- Admin access checks use only the two supplied UserIds.
+- Client never submits damage; the server raycasts and selects the hit.
+- The current combat foundation needs server-side ammo, equipped-tool, fire cadence per weapon, reload, range/falloff, and tool provenance checks before release.
+- Do not grant Admin Guns to admins automatically. Add MarketplaceService ownership checks before equipping them.
+- Never treat role tags as permissions.
+- Roblox Studio cannot be launched or multiplayer-tested from this generated file workflow.
+</string>
+    </Properties>
+  </Item>
+</Item>
+  <Item class="Folder">
+    <Properties>
+      <string name="Name">ReplicatedStorage</string>
+    </Properties>
+    <Item class="ModuleScript">
+    <Properties>
+      <string name="Name">BloxArenaConfig</string>
+      <ProtectedString name="Source">
+-- BLOX ARENA central configuration. Edit values here; server code remains authoritative.
+local Config = {}
+
+Config.DataStoreNames = {
+    PlayerData = "BloxArena_PlayerData_v1",
+    Receipts = "BloxArena_Receipts_v1",
+    Bans = "BloxArena_Bans_v1",
+    Codes = "BloxArena_Codes_v1",
+    Leaderboards = "BloxArena_Leaderboards_v1",
+}
+Config.AuthorizedAdmins = { [10006467723] = "OWNER", [11128592190] = "DESIGNER" }
+Config.RoleTags = { ninjais_4444 = "OWNER", VitheshRamYT = "DESIGNER" }
+Config.Assets = { Sky = "4607457995", ButtonClick = "876939830" }
+Config.Currency = { StartingCoins = 0, StartingKeys = 0, MatchWinCoins = 20 }
+Config.FOV = { Min = 60, Max = 120, Default = 70 }
+Config.WeaponUnlockKeys = 50
+Config.DailyRewards = {5,5,5,5,5,5,10}
+Config.AimAssist = { Starter = 0.08, Standard = 0.12, Premium = 0.18, Admin = 0.25 }
+
+Config.Weapons = {
+    ["Assault Rifle"] = {Body=21, Head=36, Free=true, Ammo=30, Reserve=120, FireRate=0.10},
+    ["Tactical Carbine"] = {Body=23, Head=40, Ammo=24, Reserve=120, FireRate=0.12},
+    ["Burst Rifle"] = {Body=18, Head=31, Pellets=3, Free=true, Ammo=27, Reserve=108, FireRate=0.22},
+    ["Heavy AR"] = {Body=34, Head=60, Ammo=25, Reserve=100, FireRate=0.16},
+    ["Rapid SMG"] = {Body=16, Head=26, Ammo=35, Reserve=140, FireRate=0.065},
+    ["Vector SMG"] = {Body=18, Head=30, Ammo=30, Reserve=150, FireRate=0.055},
+    ["Pump Shotgun"] = {Body=14, Head=22, Pellets=8, Ammo=8, Reserve=48, FireRate=0.8},
+    ["Auto Shotgun"] = {Body=12, Head=18, Pellets=6, Ammo=10, Reserve=60, FireRate=0.35},
+    ["Bolt Sniper"] = {Body=95, Head=150, Ammo=5, Reserve=30, FireRate=1.2, Sniper=true},
+    ["Semi-Auto Marksman"] = {Body=48, Head=85, Ammo=10, Reserve=60, FireRate=0.4},
+    ["Tactical Pistol"] = {Body=21, Head=36, Ammo=15, Reserve=90, FireRate=0.18},
+    ["Heavy Revolver"] = {Body=55, Head=98, Ammo=6, Reserve=36, FireRate=0.55},
+    ["Plasma Blaster"] = {Body=30, Head=52, Ammo=20, Reserve=100, FireRate=0.2},
+    ["Railgun"] = {Body=110, Head=180, Ammo=3, Reserve=18, FireRate=1.5},
+}
+Config.AdminGuns = {
+    ["Admin Minigun"] = {GamePassId=2104216683, Body=65, Head=120, InfiniteAmmo=true, FireRate=0.045},
+    ["Admin Golden Deagle"] = {GamePassId=2105878644, Body=250, Head=500},
+    ["Admin Hyper-Laser"] = {GamePassId=2105536669, Body=150, Head=300},
+    ["Admin Omega Rocket Launcher"] = {GamePassId=2104150679, Direct=999, Splash=500},
+}
+Config.CoinBundles = {
+    [3740113374] = {Name="Starter Pack Of Coins", Price=29, Coins=100},
+    [3740111500] = {Name="A Little Coins", Price=99, Coins=400},
+    [3740111770] = {Name="A Pile Of Coins", Price=249, Coins=1100},
+    [3740112069] = {Name="A Box Of Coins", Price=499, Coins=2400},
+    [3740112391] = {Name="A Bunch Of Coins", Price=999, Coins=5200},
+    [3740113068] = {Name="A Huge Box Of Coins", Price=2499, Coins=14000},
+}
+Config.Ranks = {
+    {Name="Bronze", MinElo=0}, {Name="Silver", MinElo=500},
+    {Name="Gold", MinElo=1000}, {Name="Platinum", MinElo=1500},
+    {Name="Diamond", MinElo=2000}, {Name="Cyber Champion", MinElo=2500},
+}
+Config.Elo = {WinMin=70, WinMax=80, LossMin=30, LossMax=40}
+Config.Events = {DoubleCoins=false, DoubleXP=false}
+Config.LoadingTips = {"Aim for the head!", "Earn Keys from Daily Rewards.", "Win matches to earn 20 Coins.", "Equip two weapons in the Armory."}
+return Config
+</ProtectedString>
+    </Properties>
+  </Item>
+  <Item class="Folder">
+    <Properties>
+      <string name="Name">BloxArenaRemotes</string>
+    </Properties>
+    <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">PromptAdminPass</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">PromptBundlePurchase</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">PurchaseWeaponWithKeys</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">ClaimDailyReward</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">EquipWeapon</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">FireWeapon</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">SyncPlayerData</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">DamagePopup</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">EliminationFeed</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">ScoreUpdate</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">MatchStateUpdate</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">SelectGameMode</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">ServerListAction</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">SyncLeaderboard</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">AdminAction</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">AdminSync</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">AnnouncementEvent</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">VotingEvent</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">EventTimerEvent</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">RedeemCode</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">CodeManagement</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">CoinTransaction</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">PlayerManagement</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteFunction">
+    <Properties>
+      <string name="Name">GetPlayerData</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteFunction">
+    <Properties>
+      <string name="Name">GetLeaderboard</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteFunction">
+    <Properties>
+      <string name="Name">GetAdminSnapshot</string>
+    </Properties>
+  </Item>
+  </Item>
+  </Item>
+  <Item class="ModuleScript">
+    <Properties>
+      <string name="Name">BloxArenaConfig</string>
+      <ProtectedString name="Source">
+-- BLOX ARENA central configuration. Edit values here; server code remains authoritative.
+local Config = {}
+
+Config.DataStoreNames = {
+    PlayerData = "BloxArena_PlayerData_v1",
+    Receipts = "BloxArena_Receipts_v1",
+    Bans = "BloxArena_Bans_v1",
+    Codes = "BloxArena_Codes_v1",
+    Leaderboards = "BloxArena_Leaderboards_v1",
+}
+Config.AuthorizedAdmins = { [10006467723] = "OWNER", [11128592190] = "DESIGNER" }
+Config.RoleTags = { ninjais_4444 = "OWNER", VitheshRamYT = "DESIGNER" }
+Config.Assets = { Sky = "4607457995", ButtonClick = "876939830" }
+Config.Currency = { StartingCoins = 0, StartingKeys = 0, MatchWinCoins = 20 }
+Config.FOV = { Min = 60, Max = 120, Default = 70 }
+Config.WeaponUnlockKeys = 50
+Config.DailyRewards = {5,5,5,5,5,5,10}
+Config.AimAssist = { Starter = 0.08, Standard = 0.12, Premium = 0.18, Admin = 0.25 }
+
+Config.Weapons = {
+    ["Assault Rifle"] = {Body=21, Head=36, Free=true, Ammo=30, Reserve=120, FireRate=0.10},
+    ["Tactical Carbine"] = {Body=23, Head=40, Ammo=24, Reserve=120, FireRate=0.12},
+    ["Burst Rifle"] = {Body=18, Head=31, Pellets=3, Free=true, Ammo=27, Reserve=108, FireRate=0.22},
+    ["Heavy AR"] = {Body=34, Head=60, Ammo=25, Reserve=100, FireRate=0.16},
+    ["Rapid SMG"] = {Body=16, Head=26, Ammo=35, Reserve=140, FireRate=0.065},
+    ["Vector SMG"] = {Body=18, Head=30, Ammo=30, Reserve=150, FireRate=0.055},
+    ["Pump Shotgun"] = {Body=14, Head=22, Pellets=8, Ammo=8, Reserve=48, FireRate=0.8},
+    ["Auto Shotgun"] = {Body=12, Head=18, Pellets=6, Ammo=10, Reserve=60, FireRate=0.35},
+    ["Bolt Sniper"] = {Body=95, Head=150, Ammo=5, Reserve=30, FireRate=1.2, Sniper=true},
+    ["Semi-Auto Marksman"] = {Body=48, Head=85, Ammo=10, Reserve=60, FireRate=0.4},
+    ["Tactical Pistol"] = {Body=21, Head=36, Ammo=15, Reserve=90, FireRate=0.18},
+    ["Heavy Revolver"] = {Body=55, Head=98, Ammo=6, Reserve=36, FireRate=0.55},
+    ["Plasma Blaster"] = {Body=30, Head=52, Ammo=20, Reserve=100, FireRate=0.2},
+    ["Railgun"] = {Body=110, Head=180, Ammo=3, Reserve=18, FireRate=1.5},
+}
+Config.AdminGuns = {
+    ["Admin Minigun"] = {GamePassId=2104216683, Body=65, Head=120, InfiniteAmmo=true, FireRate=0.045},
+    ["Admin Golden Deagle"] = {GamePassId=2105878644, Body=250, Head=500},
+    ["Admin Hyper-Laser"] = {GamePassId=2105536669, Body=150, Head=300},
+    ["Admin Omega Rocket Launcher"] = {GamePassId=2104150679, Direct=999, Splash=500},
+}
+Config.CoinBundles = {
+    [3740113374] = {Name="Starter Pack Of Coins", Price=29, Coins=100},
+    [3740111500] = {Name="A Little Coins", Price=99, Coins=400},
+    [3740111770] = {Name="A Pile Of Coins", Price=249, Coins=1100},
+    [3740112069] = {Name="A Box Of Coins", Price=499, Coins=2400},
+    [3740112391] = {Name="A Bunch Of Coins", Price=999, Coins=5200},
+    [3740113068] = {Name="A Huge Box Of Coins", Price=2499, Coins=14000},
+}
+Config.Ranks = {
+    {Name="Bronze", MinElo=0}, {Name="Silver", MinElo=500},
+    {Name="Gold", MinElo=1000}, {Name="Platinum", MinElo=1500},
+    {Name="Diamond", MinElo=2000}, {Name="Cyber Champion", MinElo=2500},
+}
+Config.Elo = {WinMin=70, WinMax=80, LossMin=30, LossMax=40}
+Config.Events = {DoubleCoins=false, DoubleXP=false}
+Config.LoadingTips = {"Aim for the head!", "Earn Keys from Daily Rewards.", "Win matches to earn 20 Coins.", "Equip two weapons in the Armory."}
+return Config
+</ProtectedString>
+    </Properties>
+  </Item>
+  <Item class="Folder">
+    <Properties>
+      <string name="Name">BloxArenaRemotes</string>
+    </Properties>
+    <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">PromptAdminPass</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">PromptBundlePurchase</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">PurchaseWeaponWithKeys</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">ClaimDailyReward</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">EquipWeapon</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">FireWeapon</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">SyncPlayerData</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">DamagePopup</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">EliminationFeed</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">ScoreUpdate</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">MatchStateUpdate</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">SelectGameMode</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">ServerListAction</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">SyncLeaderboard</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">AdminAction</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">AdminSync</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">AnnouncementEvent</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">VotingEvent</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">EventTimerEvent</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">RedeemCode</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">CodeManagement</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">CoinTransaction</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">PlayerManagement</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteFunction">
+    <Properties>
+      <string name="Name">GetPlayerData</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteFunction">
+    <Properties>
+      <string name="Name">GetLeaderboard</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteFunction">
+    <Properties>
+      <string name="Name">GetAdminSnapshot</string>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">PromptAdminPass</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">PromptBundlePurchase</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">PurchaseWeaponWithKeys</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">ClaimDailyReward</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">EquipWeapon</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">FireWeapon</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">SyncPlayerData</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">DamagePopup</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">EliminationFeed</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">ScoreUpdate</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">MatchStateUpdate</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">SelectGameMode</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">ServerListAction</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">SyncLeaderboard</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">AdminAction</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">AdminSync</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">AnnouncementEvent</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">VotingEvent</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">EventTimerEvent</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">RedeemCode</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">CodeManagement</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">CoinTransaction</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteEvent">
+    <Properties>
+      <string name="Name">PlayerManagement</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteFunction">
+    <Properties>
+      <string name="Name">GetPlayerData</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteFunction">
+    <Properties>
+      <string name="Name">GetLeaderboard</string>
+    </Properties>
+  </Item>
+  <Item class="RemoteFunction">
+    <Properties>
+      <string name="Name">GetAdminSnapshot</string>
+    </Properties>
+  </Item>
+  <Item class="Folder">
+    <Properties>
+      <string name="Name">ServerScriptService</string>
+    </Properties>
+    <Item class="Folder">
+    <Properties>
+      <string name="Name">BloxArenaServices</string>
+    </Properties>
+    <Item class="ModuleScript">
+    <Properties>
+      <string name="Name">DataService</string>
+      <ProtectedString name="Source">
+local DataService = {}
+local Players = game:GetService("Players")
+local DataStoreService = game:GetService("DataStoreService")
+local Config = require(game:GetService("ReplicatedStorage"):WaitForChild("BloxArenaConfig"))
+local Store = DataStoreService:GetDataStore(Config.DataStoreNames.PlayerData)
+local Cache = {}
+local DEFAULT = {Coins=0, Keys=0, Elo=0, Points=0, Kills=0, Deaths=0, UnlockedWeapons={["Assault Rifle"]=true,["Burst Rifle"]=true}, Equipped={"Assault Rifle","Burst Rifle"}, FOV=70, Graphics="LOW"}
+
+function DataService.Get(player)
+    return Cache[player.UserId] or table.clone(DEFAULT)
+end
+function DataService.Load(player)
+    local key = "u_"..player.UserId
+    local ok, value = pcall(function() return Store:GetAsync(key) end)
+    if not ok then warn("[BloxArena] Data load failed:", player.UserId, value) end
+    if type(value) ~= "table" then value = table.clone(DEFAULT) end
+    value.UnlockedWeapons = value.UnlockedWeapons or table.clone(DEFAULT.UnlockedWeapons)
+    value.Equipped = value.Equipped or table.clone(DEFAULT.Equipped)
+    Cache[player.UserId] = value
+    return value
+end
+function DataService.Save(player)
+    local value = Cache[player.UserId]
+    if not value then return false end
+    local ok, err = pcall(function()
+        Store:UpdateAsync("u_"..player.UserId, function() return value end)
+    end)
+    if not ok then warn("[BloxArena] Data save failed:", player.UserId, err) end
+    return ok
+end
+function DataService.Remove(player)
+    DataService.Save(player)
+    Cache[player.UserId] = nil
+end
+function DataService.Set(player, key, value)
+    local data = DataService.Get(player)
+    data[key] = value
+    Cache[player.UserId] = data
+end
+Players.PlayerAdded:Connect(DataService.Load)
+Players.PlayerRemoving:Connect(DataService.Remove)
+game:BindToClose(function()
+    for _, player in ipairs(Players:GetPlayers()) do DataService.Save(player) end
+end)
+return DataService
+</ProtectedString>
+    </Properties>
+  </Item>
+  <Item class="ModuleScript">
+    <Properties>
+      <string name="Name">EconomyService</string>
+      <ProtectedString name="Source">
+local Economy = {}
+local Config = require(game:GetService("ReplicatedStorage"):WaitForChild("BloxArenaConfig"))
+local Data = require(script.Parent:WaitForChild("DataService"))
+local function integer(n) return type(n)=="number" and n==math.floor(n) and n&gt;=0 and n&lt;=1000000000 end
+function Economy.Add(player, currency, amount, reason)
+    if currency~="Coins" and currency~="Keys" then return false end
+    if not integer(amount) then return false end
+    local d=Data.Get(player); d[currency]=(d[currency] or 0)+amount
+    Data.Set(player,currency,d[currency])
+    return true
+end
+function Economy.Remove(player,currency,amount)
+    if (currency~="Coins" and currency~="Keys") or not integer(amount) then return false end
+    local d=Data.Get(player)
+    if (d[currency] or 0)&lt;amount then return false end
+    Data.Set(player,currency,d[currency]-amount)
+    return true
+end
+function Economy.MatchWin(player)
+    local multiplier = Config.Events.DoubleCoins and 2 or 1
+    return Economy.Add(player,"Coins",Config.Currency.MatchWinCoins*multiplier,"MatchWin")
+end
+return Economy
+</ProtectedString>
+    </Properties>
+  </Item>
+  <Item class="ModuleScript">
+    <Properties>
+      <string name="Name">WeaponService</string>
+      <ProtectedString name="Source">
+local WeaponService = {}
+local Config = require(game:GetService("ReplicatedStorage"):WaitForChild("BloxArenaConfig"))
+local Data = require(script.Parent:WaitForChild("DataService"))
+function WeaponService.Purchase(player,name)
+    local spec=Config.Weapons[name]
+    if not spec or spec.Free then return false,"Invalid weapon" end
+    local d=Data.Get(player)
+    if d.UnlockedWeapons[name] then return false,"Already owned" end
+    if (d.Keys or 0)&lt;Config.WeaponUnlockKeys then return false,"Not enough Keys" end
+    d.Keys-=Config.WeaponUnlockKeys
+    d.UnlockedWeapons[name]=true
+    Data.Set(player,"Keys",d.Keys); Data.Set(player,"UnlockedWeapons",d.UnlockedWeapons)
+    return true
+end
+function WeaponService.Equip(player,name,slot)
+    local d=Data.Get(player)
+    if not Config.Weapons[name] or not d.UnlockedWeapons[name] then return false end
+    if slot~=1 and slot~=2 then return false end
+    d.Equipped[slot]=name
+    Data.Set(player,"Equipped",d.Equipped)
+    return true
+end
+return WeaponService
+</ProtectedString>
+    </Properties>
+  </Item>
+  <Item class="ModuleScript">
+    <Properties>
+      <string name="Name">SecurityService</string>
+      <ProtectedString name="Source">
+local Security = {}
+local Config=require(game:GetService("ReplicatedStorage"):WaitForChild("BloxArenaConfig"))
+local last={}
+function Security.IsAdmin(player) return Config.AuthorizedAdmins[player.UserId]~=nil end
+function Security.Allow(player,key,interval)
+    local now=os.clock(); last[player.UserId]=last[player.UserId] or {}
+    local prev=last[player.UserId][key] or 0
+    if now-prev&lt;(interval or 0.15) then return false end
+    last[player.UserId][key]=now
+    return true
+end
+game:GetService("Players").PlayerRemoving:Connect(function(p) last[p.UserId]=nil end)
+return Security
+</ProtectedString>
+    </Properties>
+  </Item>
+  <Item class="ModuleScript">
+    <Properties>
+      <string name="Name">AdminService</string>
+      <ProtectedString name="Source">
+local Admin = {}
+local Config=require(game:GetService("ReplicatedStorage"):WaitForChild("BloxArenaConfig"))
+local Security=require(script.Parent:WaitForChild("SecurityService"))
+function Admin.IsAuthorized(player) return Security.IsAdmin(player) end
+function Admin.Handle(actor, action, target, args)
+    if not Security.IsAdmin(actor) then return false,"Unauthorized" end
+    if type(action)~="string" or #action&gt;40 or type(args)~="table" then return false,"Invalid arguments" end
+    local Players=game:GetService("Players")
+    if action=="Kick" then
+        if not target or not target:IsA("Player") then return false,"Invalid target" end
+        local reason=tostring(args.Reason or "Rule violation"):sub(1,180)
+        target:Kick("YOU HAVE BEEN KICKED. Reason: "..reason..". Please follow the game rules.")
+        return true
+    end
+    return false,"Action not implemented in this package build"
+end
+return Admin
+</ProtectedString>
+    </Properties>
+  </Item>
+  <Item class="ModuleScript">
+    <Properties>
+      <string name="Name">CombatService</string>
+      <ProtectedString name="Source">
+local Combat = {}
+local Players=game:GetService("Players")
+local Rep=game:GetService("ReplicatedStorage")
+local Config=require(Rep:WaitForChild("BloxArenaConfig"))
+local Remotes=Rep:WaitForChild("BloxArenaRemotes")
+local lastShot={}
+local function validVector(v) return typeof(v)=="Vector3" and v.Magnitude&lt;100000 end
+function Combat.Start()
+    Remotes.FireWeapon.OnServerEvent:Connect(function(player, weaponName, origin, direction)
+        local now=os.clock()
+        if now-(lastShot[player] or 0)&lt;0.04 then return end
+        lastShot[player]=now
+        local spec=Config.Weapons[weaponName]
+        if not spec or not validVector(origin) or not validVector(direction) or direction.Magnitude&lt;0.9 then return end
+        local char=player.Character
+        local root=char and char:FindFirstChild("HumanoidRootPart")
+        local humanoid=char and char:FindFirstChildOfClass("Humanoid")
+        if not root or not humanoid or humanoid.Health&lt;=0 or (origin-root.Position).Magnitude&gt;12 then return end
+        -- Server raycast determines the hit; clients never submit damage or target positions.
+        local params=RaycastParams.new()
+        params.FilterType=Enum.RaycastFilterType.Exclude
+        params.FilterDescendantsInstances={char}
+        local result=workspace:Raycast(origin,direction.Unit*1000,params)
+        if not result then return end
+        local model=result.Instance:FindFirstAncestorOfClass("Model")
+        local target=model and Players:GetPlayerFromCharacter(model)
+        local targetHum=model and model:FindFirstChildOfClass("Humanoid")
+        if target and target~=player and targetHum and targetHum.Health&gt;0 then
+            local head=result.Instance.Name=="Head"
+            local damage=head and spec.Head or spec.Body
+            targetHum:TakeDamage(math.clamp(damage,0,200))
+        end
+    end)
+end
+return Combat
+</ProtectedString>
+    </Properties>
+  </Item>
+  <Item class="ModuleScript">
+    <Properties>
+      <string name="Name">LeaderboardService</string>
+      <ProtectedString name="Source">
+local Leaderboard={}
+local DSS=game:GetService("DataStoreService")
+local Ordered=DSS:GetOrderedDataStore("BloxArena_Elo_v1")
+function Leaderboard.Update(userId,elo)
+    if type(userId)~="number" or type(elo)~="number" then return false end
+    local ok,err=pcall(function() Ordered:SetAsync(tostring(userId),math.floor(elo)) end)
+    if not ok then warn("[BloxArena] leaderboard update failed",err) end
+    return ok
+end
+return Leaderboard
+</ProtectedString>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="Script">
+    <Properties>
+      <string name="Name">BloxArenaServer</string>
+      <ProtectedString name="Source">
+local Rep=game:GetService("ReplicatedStorage")
+local Players=game:GetService("Players")
+local Services=script.Parent:WaitForChild("BloxArenaServices")
+local Config=require(Rep:WaitForChild("BloxArenaConfig"))
+local Data=require(Services:WaitForChild("DataService"))
+local Economy=require(Services:WaitForChild("EconomyService"))
+local Weapons=require(Services:WaitForChild("WeaponService"))
+local Security=require(Services:WaitForChild("SecurityService"))
+local Admin=require(Services:WaitForChild("AdminService"))
+local Combat=require(Services:WaitForChild("CombatService"))
+local Remotes=Rep:WaitForChild("BloxArenaRemotes")
+
+Combat.Start()
+local function sync(player)
+    local d=Data.Get(player)
+    Remotes.SyncPlayerData:FireClient(player,{
+        Coins=d.Coins, Keys=d.Keys, Elo=d.Elo, Points=d.Points,
+        Kills=d.Kills, Deaths=d.Deaths, Equipped=d.Equipped,
+        FOV=d.FOV, Graphics=d.Graphics,
+    })
+end
+Players.PlayerAdded:Connect(function(player)
+    task.defer(function()
+        local deadline=os.clock()+12
+        while not Data.Get(player) and os.clock()&lt;deadline do task.wait(0.1) end
+        sync(player)
+    end)
+end)
+Remotes.PurchaseWeaponWithKeys.OnServerEvent:Connect(function(player,name)
+    if not Security.Allow(player,"weapon",0.5) then return end
+    local ok=Weapons.Purchase(player,name)
+    if ok then sync(player) end
+end)
+Remotes.EquipWeapon.OnServerEvent:Connect(function(player,name,slot)
+    if not Security.Allow(player,"equip",0.25) then return end
+    if Weapons.Equip(player,name,slot) then sync(player) end
+end)
+Remotes.AdminAction.OnServerEvent:Connect(function(actor,action,targetUserId,args)
+    if not Security.IsAdmin(actor) or not Security.Allow(actor,"admin",0.25) then return end
+    local target=type(targetUserId)=="number" and Players:GetPlayerByUserId(targetUserId) or nil
+    local ok,msg=Admin.Handle(actor,action,target,args or {})
+    Remotes.AdminSync:FireClient(actor,{Success=ok,Message=msg or "Complete"})
+end)
+Remotes.GetPlayerData.OnServerInvoke=function(player)
+    local d=Data.Get(player)
+    return {Coins=d.Coins,Keys=d.Keys,Elo=d.Elo,Points=d.Points,Equipped=d.Equipped}
+end
+Players.PlayerRemoving:Connect(function(player) Data.Save(player) end)
+</ProtectedString>
+    </Properties>
+  </Item>
+  <Item class="Script">
+    <Properties>
+      <string name="Name">ReceiptProcessor</string>
+      <ProtectedString name="Source">
+local MarketplaceService=game:GetService("MarketplaceService")
+local DataStoreService=game:GetService("DataStoreService")
+local Rep=game:GetService("ReplicatedStorage")
+local Config=require(Rep:WaitForChild("BloxArenaConfig"))
+local Services=game:GetService("ServerScriptService"):WaitForChild("BloxArenaServices")
+local Data=require(Services:WaitForChild("DataService"))
+local Economy=require(Services:WaitForChild("EconomyService"))
+local Players=game:GetService("Players")
+local Receipts=DataStoreService:GetDataStore(Config.DataStoreNames.Receipts)
+
+MarketplaceService.ProcessReceipt=function(receipt)
+    local player=Players:GetPlayerByUserId(receipt.PlayerId)
+    if not player then return Enum.ProductPurchaseDecision.NotProcessedYet end
+    local bundle=Config.CoinBundles[receipt.ProductId]
+    if not bundle then
+        warn("[BloxArena] Unknown Developer Product:",receipt.ProductId)
+        return Enum.ProductPurchaseDecision.NotProcessedYet
+    end
+    local key="r_"..receipt.PurchaseId
+    local ok,already=pcall(function() return Receipts:GetAsync(key) end)
+    if not ok then return Enum.ProductPurchaseDecision.NotProcessedYet end
+    if already then return Enum.ProductPurchaseDecision.PurchaseGranted end
+    -- Reserve receipt before applying reward. If persistence is unavailable, retry later.
+    local reserved=false
+    local reserveOk=pcall(function()
+        Receipts:UpdateAsync(key,function(old)
+            if old then return old end
+            reserved=true
+            return {State="Granted",PlayerId=receipt.PlayerId,ProductId=receipt.ProductId}
+        end)
+    end)
+    if not reserveOk then return Enum.ProductPurchaseDecision.NotProcessedYet end
+    if already then return Enum.ProductPurchaseDecision.PurchaseGranted end
+    -- This simple package grants once per receipt key; use a transactional ledger/outbox
+    -- before live deployment to cover a crash between receipt reservation and balance save.
+    if not reserved then return Enum.ProductPurchaseDecision.PurchaseGranted end
+    if not Economy.Add(player,"Coins",bundle.Coins,"DeveloperProduct") then
+        return Enum.ProductPurchaseDecision.NotProcessedYet
+    end
+    Data.Save(player)
+    return Enum.ProductPurchaseDecision.PurchaseGranted
+end
+</ProtectedString>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="Folder">
+    <Properties>
+      <string name="Name">BloxArenaServices</string>
+    </Properties>
+    <Item class="ModuleScript">
+    <Properties>
+      <string name="Name">DataService</string>
+      <ProtectedString name="Source">
+local DataService = {}
+local Players = game:GetService("Players")
+local DataStoreService = game:GetService("DataStoreService")
+local Config = require(game:GetService("ReplicatedStorage"):WaitForChild("BloxArenaConfig"))
+local Store = DataStoreService:GetDataStore(Config.DataStoreNames.PlayerData)
+local Cache = {}
+local DEFAULT = {Coins=0, Keys=0, Elo=0, Points=0, Kills=0, Deaths=0, UnlockedWeapons={["Assault Rifle"]=true,["Burst Rifle"]=true}, Equipped={"Assault Rifle","Burst Rifle"}, FOV=70, Graphics="LOW"}
+
+function DataService.Get(player)
+    return Cache[player.UserId] or table.clone(DEFAULT)
+end
+function DataService.Load(player)
+    local key = "u_"..player.UserId
+    local ok, value = pcall(function() return Store:GetAsync(key) end)
+    if not ok then warn("[BloxArena] Data load failed:", player.UserId, value) end
+    if type(value) ~= "table" then value = table.clone(DEFAULT) end
+    value.UnlockedWeapons = value.UnlockedWeapons or table.clone(DEFAULT.UnlockedWeapons)
+    value.Equipped = value.Equipped or table.clone(DEFAULT.Equipped)
+    Cache[player.UserId] = value
+    return value
+end
+function DataService.Save(player)
+    local value = Cache[player.UserId]
+    if not value then return false end
+    local ok, err = pcall(function()
+        Store:UpdateAsync("u_"..player.UserId, function() return value end)
+    end)
+    if not ok then warn("[BloxArena] Data save failed:", player.UserId, err) end
+    return ok
+end
+function DataService.Remove(player)
+    DataService.Save(player)
+    Cache[player.UserId] = nil
+end
+function DataService.Set(player, key, value)
+    local data = DataService.Get(player)
+    data[key] = value
+    Cache[player.UserId] = data
+end
+Players.PlayerAdded:Connect(DataService.Load)
+Players.PlayerRemoving:Connect(DataService.Remove)
+game:BindToClose(function()
+    for _, player in ipairs(Players:GetPlayers()) do DataService.Save(player) end
+end)
+return DataService
+</ProtectedString>
+    </Properties>
+  </Item>
+  <Item class="ModuleScript">
+    <Properties>
+      <string name="Name">EconomyService</string>
+      <ProtectedString name="Source">
+local Economy = {}
+local Config = require(game:GetService("ReplicatedStorage"):WaitForChild("BloxArenaConfig"))
+local Data = require(script.Parent:WaitForChild("DataService"))
+local function integer(n) return type(n)=="number" and n==math.floor(n) and n&gt;=0 and n&lt;=1000000000 end
+function Economy.Add(player, currency, amount, reason)
+    if currency~="Coins" and currency~="Keys" then return false end
+    if not integer(amount) then return false end
+    local d=Data.Get(player); d[currency]=(d[currency] or 0)+amount
+    Data.Set(player,currency,d[currency])
+    return true
+end
+function Economy.Remove(player,currency,amount)
+    if (currency~="Coins" and currency~="Keys") or not integer(amount) then return false end
+    local d=Data.Get(player)
+    if (d[currency] or 0)&lt;amount then return false end
+    Data.Set(player,currency,d[currency]-amount)
+    return true
+end
+function Economy.MatchWin(player)
+    local multiplier = Config.Events.DoubleCoins and 2 or 1
+    return Economy.Add(player,"Coins",Config.Currency.MatchWinCoins*multiplier,"MatchWin")
+end
+return Economy
+</ProtectedString>
+    </Properties>
+  </Item>
+  <Item class="ModuleScript">
+    <Properties>
+      <string name="Name">WeaponService</string>
+      <ProtectedString name="Source">
+local WeaponService = {}
+local Config = require(game:GetService("ReplicatedStorage"):WaitForChild("BloxArenaConfig"))
+local Data = require(script.Parent:WaitForChild("DataService"))
+function WeaponService.Purchase(player,name)
+    local spec=Config.Weapons[name]
+    if not spec or spec.Free then return false,"Invalid weapon" end
+    local d=Data.Get(player)
+    if d.UnlockedWeapons[name] then return false,"Already owned" end
+    if (d.Keys or 0)&lt;Config.WeaponUnlockKeys then return false,"Not enough Keys" end
+    d.Keys-=Config.WeaponUnlockKeys
+    d.UnlockedWeapons[name]=true
+    Data.Set(player,"Keys",d.Keys); Data.Set(player,"UnlockedWeapons",d.UnlockedWeapons)
+    return true
+end
+function WeaponService.Equip(player,name,slot)
+    local d=Data.Get(player)
+    if not Config.Weapons[name] or not d.UnlockedWeapons[name] then return false end
+    if slot~=1 and slot~=2 then return false end
+    d.Equipped[slot]=name
+    Data.Set(player,"Equipped",d.Equipped)
+    return true
+end
+return WeaponService
+</ProtectedString>
+    </Properties>
+  </Item>
+  <Item class="ModuleScript">
+    <Properties>
+      <string name="Name">SecurityService</string>
+      <ProtectedString name="Source">
+local Security = {}
+local Config=require(game:GetService("ReplicatedStorage"):WaitForChild("BloxArenaConfig"))
+local last={}
+function Security.IsAdmin(player) return Config.AuthorizedAdmins[player.UserId]~=nil end
+function Security.Allow(player,key,interval)
+    local now=os.clock(); last[player.UserId]=last[player.UserId] or {}
+    local prev=last[player.UserId][key] or 0
+    if now-prev&lt;(interval or 0.15) then return false end
+    last[player.UserId][key]=now
+    return true
+end
+game:GetService("Players").PlayerRemoving:Connect(function(p) last[p.UserId]=nil end)
+return Security
+</ProtectedString>
+    </Properties>
+  </Item>
+  <Item class="ModuleScript">
+    <Properties>
+      <string name="Name">AdminService</string>
+      <ProtectedString name="Source">
+local Admin = {}
+local Config=require(game:GetService("ReplicatedStorage"):WaitForChild("BloxArenaConfig"))
+local Security=require(script.Parent:WaitForChild("SecurityService"))
+function Admin.IsAuthorized(player) return Security.IsAdmin(player) end
+function Admin.Handle(actor, action, target, args)
+    if not Security.IsAdmin(actor) then return false,"Unauthorized" end
+    if type(action)~="string" or #action&gt;40 or type(args)~="table" then return false,"Invalid arguments" end
+    local Players=game:GetService("Players")
+    if action=="Kick" then
+        if not target or not target:IsA("Player") then return false,"Invalid target" end
+        local reason=tostring(args.Reason or "Rule violation"):sub(1,180)
+        target:Kick("YOU HAVE BEEN KICKED. Reason: "..reason..". Please follow the game rules.")
+        return true
+    end
+    return false,"Action not implemented in this package build"
+end
+return Admin
+</ProtectedString>
+    </Properties>
+  </Item>
+  <Item class="ModuleScript">
+    <Properties>
+      <string name="Name">CombatService</string>
+      <ProtectedString name="Source">
+local Combat = {}
+local Players=game:GetService("Players")
+local Rep=game:GetService("ReplicatedStorage")
+local Config=require(Rep:WaitForChild("BloxArenaConfig"))
+local Remotes=Rep:WaitForChild("BloxArenaRemotes")
+local lastShot={}
+local function validVector(v) return typeof(v)=="Vector3" and v.Magnitude&lt;100000 end
+function Combat.Start()
+    Remotes.FireWeapon.OnServerEvent:Connect(function(player, weaponName, origin, direction)
+        local now=os.clock()
+        if now-(lastShot[player] or 0)&lt;0.04 then return end
+        lastShot[player]=now
+        local spec=Config.Weapons[weaponName]
+        if not spec or not validVector(origin) or not validVector(direction) or direction.Magnitude&lt;0.9 then return end
+        local char=player.Character
+        local root=char and char:FindFirstChild("HumanoidRootPart")
+        local humanoid=char and char:FindFirstChildOfClass("Humanoid")
+        if not root or not humanoid or humanoid.Health&lt;=0 or (origin-root.Position).Magnitude&gt;12 then return end
+        -- Server raycast determines the hit; clients never submit damage or target positions.
+        local params=RaycastParams.new()
+        params.FilterType=Enum.RaycastFilterType.Exclude
+        params.FilterDescendantsInstances={char}
+        local result=workspace:Raycast(origin,direction.Unit*1000,params)
+        if not result then return end
+        local model=result.Instance:FindFirstAncestorOfClass("Model")
+        local target=model and Players:GetPlayerFromCharacter(model)
+        local targetHum=model and model:FindFirstChildOfClass("Humanoid")
+        if target and target~=player and targetHum and targetHum.Health&gt;0 then
+            local head=result.Instance.Name=="Head"
+            local damage=head and spec.Head or spec.Body
+            targetHum:TakeDamage(math.clamp(damage,0,200))
+        end
+    end)
+end
+return Combat
+</ProtectedString>
+    </Properties>
+  </Item>
+  <Item class="ModuleScript">
+    <Properties>
+      <string name="Name">LeaderboardService</string>
+      <ProtectedString name="Source">
+local Leaderboard={}
+local DSS=game:GetService("DataStoreService")
+local Ordered=DSS:GetOrderedDataStore("BloxArena_Elo_v1")
+function Leaderboard.Update(userId,elo)
+    if type(userId)~="number" or type(elo)~="number" then return false end
+    local ok,err=pcall(function() Ordered:SetAsync(tostring(userId),math.floor(elo)) end)
+    if not ok then warn("[BloxArena] leaderboard update failed",err) end
+    return ok
+end
+return Leaderboard
+</ProtectedString>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="ModuleScript">
+    <Properties>
+      <string name="Name">DataService</string>
+      <ProtectedString name="Source">
+local DataService = {}
+local Players = game:GetService("Players")
+local DataStoreService = game:GetService("DataStoreService")
+local Config = require(game:GetService("ReplicatedStorage"):WaitForChild("BloxArenaConfig"))
+local Store = DataStoreService:GetDataStore(Config.DataStoreNames.PlayerData)
+local Cache = {}
+local DEFAULT = {Coins=0, Keys=0, Elo=0, Points=0, Kills=0, Deaths=0, UnlockedWeapons={["Assault Rifle"]=true,["Burst Rifle"]=true}, Equipped={"Assault Rifle","Burst Rifle"}, FOV=70, Graphics="LOW"}
+
+function DataService.Get(player)
+    return Cache[player.UserId] or table.clone(DEFAULT)
+end
+function DataService.Load(player)
+    local key = "u_"..player.UserId
+    local ok, value = pcall(function() return Store:GetAsync(key) end)
+    if not ok then warn("[BloxArena] Data load failed:", player.UserId, value) end
+    if type(value) ~= "table" then value = table.clone(DEFAULT) end
+    value.UnlockedWeapons = value.UnlockedWeapons or table.clone(DEFAULT.UnlockedWeapons)
+    value.Equipped = value.Equipped or table.clone(DEFAULT.Equipped)
+    Cache[player.UserId] = value
+    return value
+end
+function DataService.Save(player)
+    local value = Cache[player.UserId]
+    if not value then return false end
+    local ok, err = pcall(function()
+        Store:UpdateAsync("u_"..player.UserId, function() return value end)
+    end)
+    if not ok then warn("[BloxArena] Data save failed:", player.UserId, err) end
+    return ok
+end
+function DataService.Remove(player)
+    DataService.Save(player)
+    Cache[player.UserId] = nil
+end
+function DataService.Set(player, key, value)
+    local data = DataService.Get(player)
+    data[key] = value
+    Cache[player.UserId] = data
+end
+Players.PlayerAdded:Connect(DataService.Load)
+Players.PlayerRemoving:Connect(DataService.Remove)
+game:BindToClose(function()
+    for _, player in ipairs(Players:GetPlayers()) do DataService.Save(player) end
+end)
+return DataService
+</ProtectedString>
+    </Properties>
+  </Item>
+  <Item class="ModuleScript">
+    <Properties>
+      <string name="Name">EconomyService</string>
+      <ProtectedString name="Source">
+local Economy = {}
+local Config = require(game:GetService("ReplicatedStorage"):WaitForChild("BloxArenaConfig"))
+local Data = require(script.Parent:WaitForChild("DataService"))
+local function integer(n) return type(n)=="number" and n==math.floor(n) and n&gt;=0 and n&lt;=1000000000 end
+function Economy.Add(player, currency, amount, reason)
+    if currency~="Coins" and currency~="Keys" then return false end
+    if not integer(amount) then return false end
+    local d=Data.Get(player); d[currency]=(d[currency] or 0)+amount
+    Data.Set(player,currency,d[currency])
+    return true
+end
+function Economy.Remove(player,currency,amount)
+    if (currency~="Coins" and currency~="Keys") or not integer(amount) then return false end
+    local d=Data.Get(player)
+    if (d[currency] or 0)&lt;amount then return false end
+    Data.Set(player,currency,d[currency]-amount)
+    return true
+end
+function Economy.MatchWin(player)
+    local multiplier = Config.Events.DoubleCoins and 2 or 1
+    return Economy.Add(player,"Coins",Config.Currency.MatchWinCoins*multiplier,"MatchWin")
+end
+return Economy
+</ProtectedString>
+    </Properties>
+  </Item>
+  <Item class="ModuleScript">
+    <Properties>
+      <string name="Name">WeaponService</string>
+      <ProtectedString name="Source">
+local WeaponService = {}
+local Config = require(game:GetService("ReplicatedStorage"):WaitForChild("BloxArenaConfig"))
+local Data = require(script.Parent:WaitForChild("DataService"))
+function WeaponService.Purchase(player,name)
+    local spec=Config.Weapons[name]
+    if not spec or spec.Free then return false,"Invalid weapon" end
+    local d=Data.Get(player)
+    if d.UnlockedWeapons[name] then return false,"Already owned" end
+    if (d.Keys or 0)&lt;Config.WeaponUnlockKeys then return false,"Not enough Keys" end
+    d.Keys-=Config.WeaponUnlockKeys
+    d.UnlockedWeapons[name]=true
+    Data.Set(player,"Keys",d.Keys); Data.Set(player,"UnlockedWeapons",d.UnlockedWeapons)
+    return true
+end
+function WeaponService.Equip(player,name,slot)
+    local d=Data.Get(player)
+    if not Config.Weapons[name] or not d.UnlockedWeapons[name] then return false end
+    if slot~=1 and slot~=2 then return false end
+    d.Equipped[slot]=name
+    Data.Set(player,"Equipped",d.Equipped)
+    return true
+end
+return WeaponService
+</ProtectedString>
+    </Properties>
+  </Item>
+  <Item class="ModuleScript">
+    <Properties>
+      <string name="Name">SecurityService</string>
+      <ProtectedString name="Source">
+local Security = {}
+local Config=require(game:GetService("ReplicatedStorage"):WaitForChild("BloxArenaConfig"))
+local last={}
+function Security.IsAdmin(player) return Config.AuthorizedAdmins[player.UserId]~=nil end
+function Security.Allow(player,key,interval)
+    local now=os.clock(); last[player.UserId]=last[player.UserId] or {}
+    local prev=last[player.UserId][key] or 0
+    if now-prev&lt;(interval or 0.15) then return false end
+    last[player.UserId][key]=now
+    return true
+end
+game:GetService("Players").PlayerRemoving:Connect(function(p) last[p.UserId]=nil end)
+return Security
+</ProtectedString>
+    </Properties>
+  </Item>
+  <Item class="ModuleScript">
+    <Properties>
+      <string name="Name">AdminService</string>
+      <ProtectedString name="Source">
+local Admin = {}
+local Config=require(game:GetService("ReplicatedStorage"):WaitForChild("BloxArenaConfig"))
+local Security=require(script.Parent:WaitForChild("SecurityService"))
+function Admin.IsAuthorized(player) return Security.IsAdmin(player) end
+function Admin.Handle(actor, action, target, args)
+    if not Security.IsAdmin(actor) then return false,"Unauthorized" end
+    if type(action)~="string" or #action&gt;40 or type(args)~="table" then return false,"Invalid arguments" end
+    local Players=game:GetService("Players")
+    if action=="Kick" then
+        if not target or not target:IsA("Player") then return false,"Invalid target" end
+        local reason=tostring(args.Reason or "Rule violation"):sub(1,180)
+        target:Kick("YOU HAVE BEEN KICKED. Reason: "..reason..". Please follow the game rules.")
+        return true
+    end
+    return false,"Action not implemented in this package build"
+end
+return Admin
+</ProtectedString>
+    </Properties>
+  </Item>
+  <Item class="ModuleScript">
+    <Properties>
+      <string name="Name">CombatService</string>
+      <ProtectedString name="Source">
+local Combat = {}
+local Players=game:GetService("Players")
+local Rep=game:GetService("ReplicatedStorage")
+local Config=require(Rep:WaitForChild("BloxArenaConfig"))
+local Remotes=Rep:WaitForChild("BloxArenaRemotes")
+local lastShot={}
+local function validVector(v) return typeof(v)=="Vector3" and v.Magnitude&lt;100000 end
+function Combat.Start()
+    Remotes.FireWeapon.OnServerEvent:Connect(function(player, weaponName, origin, direction)
+        local now=os.clock()
+        if now-(lastShot[player] or 0)&lt;0.04 then return end
+        lastShot[player]=now
+        local spec=Config.Weapons[weaponName]
+        if not spec or not validVector(origin) or not validVector(direction) or direction.Magnitude&lt;0.9 then return end
+        local char=player.Character
+        local root=char and char:FindFirstChild("HumanoidRootPart")
+        local humanoid=char and char:FindFirstChildOfClass("Humanoid")
+        if not root or not humanoid or humanoid.Health&lt;=0 or (origin-root.Position).Magnitude&gt;12 then return end
+        -- Server raycast determines the hit; clients never submit damage or target positions.
+        local params=RaycastParams.new()
+        params.FilterType=Enum.RaycastFilterType.Exclude
+        params.FilterDescendantsInstances={char}
+        local result=workspace:Raycast(origin,direction.Unit*1000,params)
+        if not result then return end
+        local model=result.Instance:FindFirstAncestorOfClass("Model")
+        local target=model and Players:GetPlayerFromCharacter(model)
+        local targetHum=model and model:FindFirstChildOfClass("Humanoid")
+        if target and target~=player and targetHum and targetHum.Health&gt;0 then
+            local head=result.Instance.Name=="Head"
+            local damage=head and spec.Head or spec.Body
+            targetHum:TakeDamage(math.clamp(damage,0,200))
+        end
+    end)
+end
+return Combat
+</ProtectedString>
+    </Properties>
+  </Item>
+  <Item class="ModuleScript">
+    <Properties>
+      <string name="Name">LeaderboardService</string>
+      <ProtectedString name="Source">
+local Leaderboard={}
+local DSS=game:GetService("DataStoreService")
+local Ordered=DSS:GetOrderedDataStore("BloxArena_Elo_v1")
+function Leaderboard.Update(userId,elo)
+    if type(userId)~="number" or type(elo)~="number" then return false end
+    local ok,err=pcall(function() Ordered:SetAsync(tostring(userId),math.floor(elo)) end)
+    if not ok then warn("[BloxArena] leaderboard update failed",err) end
+    return ok
+end
+return Leaderboard
+</ProtectedString>
+    </Properties>
+  </Item>
+  <Item class="Script">
+    <Properties>
+      <string name="Name">BloxArenaServer</string>
+      <ProtectedString name="Source">
+local Rep=game:GetService("ReplicatedStorage")
+local Players=game:GetService("Players")
+local Services=script.Parent:WaitForChild("BloxArenaServices")
+local Config=require(Rep:WaitForChild("BloxArenaConfig"))
+local Data=require(Services:WaitForChild("DataService"))
+local Economy=require(Services:WaitForChild("EconomyService"))
+local Weapons=require(Services:WaitForChild("WeaponService"))
+local Security=require(Services:WaitForChild("SecurityService"))
+local Admin=require(Services:WaitForChild("AdminService"))
+local Combat=require(Services:WaitForChild("CombatService"))
+local Remotes=Rep:WaitForChild("BloxArenaRemotes")
+
+Combat.Start()
+local function sync(player)
+    local d=Data.Get(player)
+    Remotes.SyncPlayerData:FireClient(player,{
+        Coins=d.Coins, Keys=d.Keys, Elo=d.Elo, Points=d.Points,
+        Kills=d.Kills, Deaths=d.Deaths, Equipped=d.Equipped,
+        FOV=d.FOV, Graphics=d.Graphics,
+    })
+end
+Players.PlayerAdded:Connect(function(player)
+    task.defer(function()
+        local deadline=os.clock()+12
+        while not Data.Get(player) and os.clock()&lt;deadline do task.wait(0.1) end
+        sync(player)
+    end)
+end)
+Remotes.PurchaseWeaponWithKeys.OnServerEvent:Connect(function(player,name)
+    if not Security.Allow(player,"weapon",0.5) then return end
+    local ok=Weapons.Purchase(player,name)
+    if ok then sync(player) end
+end)
+Remotes.EquipWeapon.OnServerEvent:Connect(function(player,name,slot)
+    if not Security.Allow(player,"equip",0.25) then return end
+    if Weapons.Equip(player,name,slot) then sync(player) end
+end)
+Remotes.AdminAction.OnServerEvent:Connect(function(actor,action,targetUserId,args)
+    if not Security.IsAdmin(actor) or not Security.Allow(actor,"admin",0.25) then return end
+    local target=type(targetUserId)=="number" and Players:GetPlayerByUserId(targetUserId) or nil
+    local ok,msg=Admin.Handle(actor,action,target,args or {})
+    Remotes.AdminSync:FireClient(actor,{Success=ok,Message=msg or "Complete"})
+end)
+Remotes.GetPlayerData.OnServerInvoke=function(player)
+    local d=Data.Get(player)
+    return {Coins=d.Coins,Keys=d.Keys,Elo=d.Elo,Points=d.Points,Equipped=d.Equipped}
+end
+Players.PlayerRemoving:Connect(function(player) Data.Save(player) end)
+</ProtectedString>
+    </Properties>
+  </Item>
+  <Item class="Script">
+    <Properties>
+      <string name="Name">ReceiptProcessor</string>
+      <ProtectedString name="Source">
+local MarketplaceService=game:GetService("MarketplaceService")
+local DataStoreService=game:GetService("DataStoreService")
+local Rep=game:GetService("ReplicatedStorage")
+local Config=require(Rep:WaitForChild("BloxArenaConfig"))
+local Services=game:GetService("ServerScriptService"):WaitForChild("BloxArenaServices")
+local Data=require(Services:WaitForChild("DataService"))
+local Economy=require(Services:WaitForChild("EconomyService"))
+local Players=game:GetService("Players")
+local Receipts=DataStoreService:GetDataStore(Config.DataStoreNames.Receipts)
+
+MarketplaceService.ProcessReceipt=function(receipt)
+    local player=Players:GetPlayerByUserId(receipt.PlayerId)
+    if not player then return Enum.ProductPurchaseDecision.NotProcessedYet end
+    local bundle=Config.CoinBundles[receipt.ProductId]
+    if not bundle then
+        warn("[BloxArena] Unknown Developer Product:",receipt.ProductId)
+        return Enum.ProductPurchaseDecision.NotProcessedYet
+    end
+    local key="r_"..receipt.PurchaseId
+    local ok,already=pcall(function() return Receipts:GetAsync(key) end)
+    if not ok then return Enum.ProductPurchaseDecision.NotProcessedYet end
+    if already then return Enum.ProductPurchaseDecision.PurchaseGranted end
+    -- Reserve receipt before applying reward. If persistence is unavailable, retry later.
+    local reserved=false
+    local reserveOk=pcall(function()
+        Receipts:UpdateAsync(key,function(old)
+            if old then return old end
+            reserved=true
+            return {State="Granted",PlayerId=receipt.PlayerId,ProductId=receipt.ProductId}
+        end)
+    end)
+    if not reserveOk then return Enum.ProductPurchaseDecision.NotProcessedYet end
+    if already then return Enum.ProductPurchaseDecision.PurchaseGranted end
+    -- This simple package grants once per receipt key; use a transactional ledger/outbox
+    -- before live deployment to cover a crash between receipt reservation and balance save.
+    if not reserved then return Enum.ProductPurchaseDecision.PurchaseGranted end
+    if not Economy.Add(player,"Coins",bundle.Coins,"DeveloperProduct") then
+        return Enum.ProductPurchaseDecision.NotProcessedYet
+    end
+    Data.Save(player)
+    return Enum.ProductPurchaseDecision.PurchaseGranted
+end
+</ProtectedString>
+    </Properties>
+  </Item>
+  <Item class="Folder">
+    <Properties>
+      <string name="Name">ServerStorage</string>
+    </Properties>
+    <Item class="Folder">
+    <Properties>
+      <string name="Name">Weapons</string>
+    </Properties>
+    <Item class="Tool">
+    <Properties>
+      <string name="Name">Assault Rifle</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="Tool">
+    <Properties>
+      <string name="Name">Tactical Carbine</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="Tool">
+    <Properties>
+      <string name="Name">Burst Rifle</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="Tool">
+    <Properties>
+      <string name="Name">Heavy AR</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="Tool">
+    <Properties>
+      <string name="Name">Rapid SMG</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="Tool">
+    <Properties>
+      <string name="Name">Vector SMG</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="Tool">
+    <Properties>
+      <string name="Name">Pump Shotgun</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="Tool">
+    <Properties>
+      <string name="Name">Auto Shotgun</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="Tool">
+    <Properties>
+      <string name="Name">Bolt Sniper</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="Tool">
+    <Properties>
+      <string name="Name">Semi-Auto Marksman</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="Tool">
+    <Properties>
+      <string name="Name">Tactical Pistol</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="Tool">
+    <Properties>
+      <string name="Name">Heavy Revolver</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="Tool">
+    <Properties>
+      <string name="Name">Plasma Blaster</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="Tool">
+    <Properties>
+      <string name="Name">Railgun</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="Tool">
+    <Properties>
+      <string name="Name">Admin Minigun</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="Tool">
+    <Properties>
+      <string name="Name">Admin Golden Deagle</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="Tool">
+    <Properties>
+      <string name="Name">Admin Hyper-Laser</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="Tool">
+    <Properties>
+      <string name="Name">Admin Omega Rocket Launcher</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  </Item>
+  </Item>
+  <Item class="Folder">
+    <Properties>
+      <string name="Name">Weapons</string>
+    </Properties>
+    <Item class="Tool">
+    <Properties>
+      <string name="Name">Assault Rifle</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="Tool">
+    <Properties>
+      <string name="Name">Tactical Carbine</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="Tool">
+    <Properties>
+      <string name="Name">Burst Rifle</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="Tool">
+    <Properties>
+      <string name="Name">Heavy AR</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="Tool">
+    <Properties>
+      <string name="Name">Rapid SMG</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="Tool">
+    <Properties>
+      <string name="Name">Vector SMG</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="Tool">
+    <Properties>
+      <string name="Name">Pump Shotgun</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="Tool">
+    <Properties>
+      <string name="Name">Auto Shotgun</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="Tool">
+    <Properties>
+      <string name="Name">Bolt Sniper</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="Tool">
+    <Properties>
+      <string name="Name">Semi-Auto Marksman</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="Tool">
+    <Properties>
+      <string name="Name">Tactical Pistol</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="Tool">
+    <Properties>
+      <string name="Name">Heavy Revolver</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="Tool">
+    <Properties>
+      <string name="Name">Plasma Blaster</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="Tool">
+    <Properties>
+      <string name="Name">Railgun</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="Tool">
+    <Properties>
+      <string name="Name">Admin Minigun</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="Tool">
+    <Properties>
+      <string name="Name">Admin Golden Deagle</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="Tool">
+    <Properties>
+      <string name="Name">Admin Hyper-Laser</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="Tool">
+    <Properties>
+      <string name="Name">Admin Omega Rocket Launcher</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  </Item>
+  <Item class="Tool">
+    <Properties>
+      <string name="Name">Assault Rifle</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  <Item class="Tool">
+    <Properties>
+      <string name="Name">Tactical Carbine</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  <Item class="Tool">
+    <Properties>
+      <string name="Name">Burst Rifle</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  <Item class="Tool">
+    <Properties>
+      <string name="Name">Heavy AR</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  <Item class="Tool">
+    <Properties>
+      <string name="Name">Rapid SMG</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  <Item class="Tool">
+    <Properties>
+      <string name="Name">Vector SMG</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  <Item class="Tool">
+    <Properties>
+      <string name="Name">Pump Shotgun</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  <Item class="Tool">
+    <Properties>
+      <string name="Name">Auto Shotgun</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  <Item class="Tool">
+    <Properties>
+      <string name="Name">Bolt Sniper</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  <Item class="Tool">
+    <Properties>
+      <string name="Name">Semi-Auto Marksman</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  <Item class="Tool">
+    <Properties>
+      <string name="Name">Tactical Pistol</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  <Item class="Tool">
+    <Properties>
+      <string name="Name">Heavy Revolver</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  <Item class="Tool">
+    <Properties>
+      <string name="Name">Plasma Blaster</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  <Item class="Tool">
+    <Properties>
+      <string name="Name">Railgun</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  <Item class="Tool">
+    <Properties>
+      <string name="Name">Admin Minigun</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  <Item class="Tool">
+    <Properties>
+      <string name="Name">Admin Golden Deagle</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  <Item class="Tool">
+    <Properties>
+      <string name="Name">Admin Hyper-Laser</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  <Item class="Tool">
+    <Properties>
+      <string name="Name">Admin Omega Rocket Launcher</string>
+      <bool name="RequiresHandle">false</bool>
+    </Properties>
+    <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="BoolValue">
+    <Properties>
+      <string name="Name">ServerTemplate</string>
+      <bool name="Value">true</bool>
+    </Properties>
+  </Item>
+  <Item class="Folder">
+    <Properties>
+      <string name="Name">StarterPlayer</string>
+    </Properties>
+    <Item class="Folder">
+    <Properties>
+      <string name="Name">StarterPlayerScripts</string>
+    </Properties>
+    <Item class="LocalScript">
+    <Properties>
+      <string name="Name">BloxArenaClient</string>
+      <ProtectedString name="Source">
+-- Minimal responsive client bootstrap. Gameplay authority remains on the server.
+local Players=game:GetService("Players")
+local Rep=game:GetService("ReplicatedStorage")
+local TweenService=game:GetService("TweenService")
+local UserInputService=game:GetService("UserInputService")
+local player=Players.LocalPlayer
+local Remotes=Rep:WaitForChild("BloxArenaRemotes")
+local data={Coins=0,Keys=0,Elo=0,Points=0}
+local gui=Instance.new("ScreenGui")
+gui.Name="BloxArenaUI"; gui.ResetOnSpawn=false; gui.Parent=player:WaitForChild("PlayerGui")
+local panel=Instance.new("Frame"); panel.Name="Home"; panel.Size=UDim2.fromScale(0.42,0.5)
+panel.Position=UDim2.fromScale(0.29,0.25); panel.BackgroundColor3=Color3.fromRGB(12,17,28)
+panel.Parent=gui
+local corner=Instance.new("UICorner"); corner.CornerRadius=UDim.new(0,16); corner.Parent=panel
+local title=Instance.new("TextLabel"); title.Size=UDim2.fromScale(1,0.2); title.BackgroundTransparency=1
+title.Text="BLOX ARENA"; title.TextColor3=Color3.fromRGB(255,170,45); title.Font=Enum.Font.GothamBlack
+title.TextScaled=true; title.Parent=panel
+local balance=Instance.new("TextLabel"); balance.Position=UDim2.fromScale(0,0.2); balance.Size=UDim2.fromScale(1,0.12)
+balance.BackgroundTransparency=1; balance.TextColor3=Color3.new(1,1,1); balance.Font=Enum.Font.GothamBold
+balance.TextScaled=true; balance.Parent=panel
+local function refresh()
+    balance.Text=("COINS  %d     KEYS  %d"):format(data.Coins or 0,data.Keys or 0)
+end
+local function makeButton(label,y,callback)
+    local b=Instance.new("TextButton"); b.Size=UDim2.fromScale(0.78,0.13); b.Position=UDim2.fromScale(0.11,y)
+    b.Text=label; b.TextScaled=true; b.Font=Enum.Font.GothamBold; b.TextColor3=Color3.new(1,1,1)
+    b.BackgroundColor3=Color3.fromRGB(22,92,125); b.Parent=panel
+    local c=Instance.new("UICorner"); c.CornerRadius=UDim.new(0,10); c.Parent=b
+    b.Activated:Connect(function()
+        local old=b.Size
+        TweenService:Create(b,TweenInfo.new(0.07),{Size=UDim2.new(old.X.Scale*0.97,0,old.Y.Scale*0.94,0)}):Play()
+        task.delay(0.08,function() if b.Parent then TweenService:Create(b,TweenInfo.new(0.1),{Size=old}):Play() end end)
+        callback()
+    end)
+end
+makeButton("PLAY",0.36,function() panel.Visible=false end)
+makeButton("WEAPONS",0.51,function() end)
+makeButton("SHOP",0.66,function() end)
+makeButton("DAILY REWARDS",0.81,function() Remotes.ClaimDailyReward:FireServer() end)
+Remotes.SyncPlayerData.OnClientEvent:Connect(function(payload)
+    if type(payload)=="table" then for k,v in pairs(payload) do data[k]=v end; refresh() end
+end)
+local function setThirdPerson()
+    player.CameraMode=Enum.CameraMode.Classic
+end
+setThirdPerson()
+player.CharacterAdded:Connect(setThirdPerson)
+</ProtectedString>
+    </Properties>
+  </Item>
+  </Item>
+  </Item>
+  <Item class="Folder">
+    <Properties>
+      <string name="Name">StarterPlayerScripts</string>
+    </Properties>
+    <Item class="LocalScript">
+    <Properties>
+      <string name="Name">BloxArenaClient</string>
+      <ProtectedString name="Source">
+-- Minimal responsive client bootstrap. Gameplay authority remains on the server.
+local Players=game:GetService("Players")
+local Rep=game:GetService("ReplicatedStorage")
+local TweenService=game:GetService("TweenService")
+local UserInputService=game:GetService("UserInputService")
+local player=Players.LocalPlayer
+local Remotes=Rep:WaitForChild("BloxArenaRemotes")
+local data={Coins=0,Keys=0,Elo=0,Points=0}
+local gui=Instance.new("ScreenGui")
+gui.Name="BloxArenaUI"; gui.ResetOnSpawn=false; gui.Parent=player:WaitForChild("PlayerGui")
+local panel=Instance.new("Frame"); panel.Name="Home"; panel.Size=UDim2.fromScale(0.42,0.5)
+panel.Position=UDim2.fromScale(0.29,0.25); panel.BackgroundColor3=Color3.fromRGB(12,17,28)
+panel.Parent=gui
+local corner=Instance.new("UICorner"); corner.CornerRadius=UDim.new(0,16); corner.Parent=panel
+local title=Instance.new("TextLabel"); title.Size=UDim2.fromScale(1,0.2); title.BackgroundTransparency=1
+title.Text="BLOX ARENA"; title.TextColor3=Color3.fromRGB(255,170,45); title.Font=Enum.Font.GothamBlack
+title.TextScaled=true; title.Parent=panel
+local balance=Instance.new("TextLabel"); balance.Position=UDim2.fromScale(0,0.2); balance.Size=UDim2.fromScale(1,0.12)
+balance.BackgroundTransparency=1; balance.TextColor3=Color3.new(1,1,1); balance.Font=Enum.Font.GothamBold
+balance.TextScaled=true; balance.Parent=panel
+local function refresh()
+    balance.Text=("COINS  %d     KEYS  %d"):format(data.Coins or 0,data.Keys or 0)
+end
+local function makeButton(label,y,callback)
+    local b=Instance.new("TextButton"); b.Size=UDim2.fromScale(0.78,0.13); b.Position=UDim2.fromScale(0.11,y)
+    b.Text=label; b.TextScaled=true; b.Font=Enum.Font.GothamBold; b.TextColor3=Color3.new(1,1,1)
+    b.BackgroundColor3=Color3.fromRGB(22,92,125); b.Parent=panel
+    local c=Instance.new("UICorner"); c.CornerRadius=UDim.new(0,10); c.Parent=b
+    b.Activated:Connect(function()
+        local old=b.Size
+        TweenService:Create(b,TweenInfo.new(0.07),{Size=UDim2.new(old.X.Scale*0.97,0,old.Y.Scale*0.94,0)}):Play()
+        task.delay(0.08,function() if b.Parent then TweenService:Create(b,TweenInfo.new(0.1),{Size=old}):Play() end end)
+        callback()
+    end)
+end
+makeButton("PLAY",0.36,function() panel.Visible=false end)
+makeButton("WEAPONS",0.51,function() end)
+makeButton("SHOP",0.66,function() end)
+makeButton("DAILY REWARDS",0.81,function() Remotes.ClaimDailyReward:FireServer() end)
+Remotes.SyncPlayerData.OnClientEvent:Connect(function(payload)
+    if type(payload)=="table" then for k,v in pairs(payload) do data[k]=v end; refresh() end
+end)
+local function setThirdPerson()
+    player.CameraMode=Enum.CameraMode.Classic
+end
+setThirdPerson()
+player.CharacterAdded:Connect(setThirdPerson)
+</ProtectedString>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="LocalScript">
+    <Properties>
+      <string name="Name">BloxArenaClient</string>
+      <ProtectedString name="Source">
+-- Minimal responsive client bootstrap. Gameplay authority remains on the server.
+local Players=game:GetService("Players")
+local Rep=game:GetService("ReplicatedStorage")
+local TweenService=game:GetService("TweenService")
+local UserInputService=game:GetService("UserInputService")
+local player=Players.LocalPlayer
+local Remotes=Rep:WaitForChild("BloxArenaRemotes")
+local data={Coins=0,Keys=0,Elo=0,Points=0}
+local gui=Instance.new("ScreenGui")
+gui.Name="BloxArenaUI"; gui.ResetOnSpawn=false; gui.Parent=player:WaitForChild("PlayerGui")
+local panel=Instance.new("Frame"); panel.Name="Home"; panel.Size=UDim2.fromScale(0.42,0.5)
+panel.Position=UDim2.fromScale(0.29,0.25); panel.BackgroundColor3=Color3.fromRGB(12,17,28)
+panel.Parent=gui
+local corner=Instance.new("UICorner"); corner.CornerRadius=UDim.new(0,16); corner.Parent=panel
+local title=Instance.new("TextLabel"); title.Size=UDim2.fromScale(1,0.2); title.BackgroundTransparency=1
+title.Text="BLOX ARENA"; title.TextColor3=Color3.fromRGB(255,170,45); title.Font=Enum.Font.GothamBlack
+title.TextScaled=true; title.Parent=panel
+local balance=Instance.new("TextLabel"); balance.Position=UDim2.fromScale(0,0.2); balance.Size=UDim2.fromScale(1,0.12)
+balance.BackgroundTransparency=1; balance.TextColor3=Color3.new(1,1,1); balance.Font=Enum.Font.GothamBold
+balance.TextScaled=true; balance.Parent=panel
+local function refresh()
+    balance.Text=("COINS  %d     KEYS  %d"):format(data.Coins or 0,data.Keys or 0)
+end
+local function makeButton(label,y,callback)
+    local b=Instance.new("TextButton"); b.Size=UDim2.fromScale(0.78,0.13); b.Position=UDim2.fromScale(0.11,y)
+    b.Text=label; b.TextScaled=true; b.Font=Enum.Font.GothamBold; b.TextColor3=Color3.new(1,1,1)
+    b.BackgroundColor3=Color3.fromRGB(22,92,125); b.Parent=panel
+    local c=Instance.new("UICorner"); c.CornerRadius=UDim.new(0,10); c.Parent=b
+    b.Activated:Connect(function()
+        local old=b.Size
+        TweenService:Create(b,TweenInfo.new(0.07),{Size=UDim2.new(old.X.Scale*0.97,0,old.Y.Scale*0.94,0)}):Play()
+        task.delay(0.08,function() if b.Parent then TweenService:Create(b,TweenInfo.new(0.1),{Size=old}):Play() end end)
+        callback()
+    end)
+end
+makeButton("PLAY",0.36,function() panel.Visible=false end)
+makeButton("WEAPONS",0.51,function() end)
+makeButton("SHOP",0.66,function() end)
+makeButton("DAILY REWARDS",0.81,function() Remotes.ClaimDailyReward:FireServer() end)
+Remotes.SyncPlayerData.OnClientEvent:Connect(function(payload)
+    if type(payload)=="table" then for k,v in pairs(payload) do data[k]=v end; refresh() end
+end)
+local function setThirdPerson()
+    player.CameraMode=Enum.CameraMode.Classic
+end
+setThirdPerson()
+player.CharacterAdded:Connect(setThirdPerson)
+</ProtectedString>
+    </Properties>
+  </Item>
+  <Item class="StringValue">
+    <Properties>
+      <string name="Name">READ ME - Setup and Limitations</string>
+      <string name="Value">BLOX ARENA IMPORT PACKAGE
+========================
+Import this .rbxmx file into Roblox Studio using Asset Manager &gt; Bulk Import or right-click Workspace and Insert From File.
+
+IMPORTANT LIMITATION
+This package is a starter architecture, not a completed production game. It includes configuration, remote creation, persistent player data, basic server-authoritative economy/weapon unlock flow, a server raycast combat foundation, an admin authorization gate, receipt handling foundation, weapon Tool containers, and a basic client UI. The full requested feature set (complete GUI pages, all admin powers, secure transactional code redemption, global voting/events, matchmaking, ranked match orchestration, polished weapon assets/animations, sniper scope, aim assist, and cross-server dashboards) is not implemented here and must not be represented as finished.
+
+SETUP
+1. Import the model. Move each top-level service/folder to the matching Roblox service:
+   - ReplicatedStorage -&gt; ReplicatedStorage
+   - ServerScriptService -&gt; ServerScriptService
+   - ServerStorage -&gt; ServerStorage
+   - StarterPlayer -&gt; StarterPlayer
+2. Enable Game Settings &gt; Security &gt; Enable Studio Access to API Services for Studio testing.
+3. Publish the experience before testing DataStores and Marketplace purchases.
+4. Configure each Developer Product and GamePass in Creator Dashboard. The supplied IDs are preserved in BloxArenaConfig.
+5. Replace configurable bundle Coin quantities with your chosen economy values.
+6. Add server-side receipt ledger/outbox recovery before public release. The included receipt script is a foundation and has a crash-window limitation.
+7. Create actual weapon models, muzzle attachments, animations, sounds, reload logic, and validated fire input before enabling combat publicly.
+8. Test with multiple clients and separate published test servers. Do not use live production data while testing.
+
+SECURITY NOTES
+- Admin access checks use only the two supplied UserIds.
+- Client never submits damage; the server raycasts and selects the hit.
+- The current combat foundation needs server-side ammo, equipped-tool, fire cadence per weapon, reload, range/falloff, and tool provenance checks before release.
+- Do not grant Admin Guns to admins automatically. Add MarketplaceService ownership checks before equipping them.
+- Never treat role tags as permissions.
+- Roblox Studio cannot be launched or multiplayer-tested from this generated file workflow.
+</string>
+    </Properties>
+  </Item>
+</roblox>
